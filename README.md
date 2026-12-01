@@ -4,12 +4,12 @@
 
 This repo is the **DISTRIBUTOR app** (`tno-catalog-distributor`). There are two near-identical apps; only pricing visibility differs.
 
-| | Exterior / Interior tabs | Pricing shown on each tab |
+| | Interior Pre-Cut / Screen Guard tabs | Pricing shown on each tab |
 |---|---|---|
 | **Distributor app** (`tno-catalog-distributor`, port 3000) | ✅ Both tabs | Dealer price **and** Distributor price (two boxes) |
 | **Dealer app** (`tnocatalog`, port 3001) | ✅ Both tabs | Dealer price **only** (one box) |
 
-**Both apps always show both tabs (Exterior and Interior).** The tabs are the same; what changes is the number of price boxes inside each tab.
+**Both apps always show both tabs (Interior Pre-Cut and Screen Guard).** The tabs are the same; what changes is the number of price boxes inside each tab.
 
 **This app (distributor) shows:** Dealer price **and** Distributor price (two price boxes per tab).
 Dealer app (`tnocatalog`, port 3001) shows the dealer price only.
@@ -20,7 +20,7 @@ Dealer app (`tnocatalog`, port 3001) shows the dealer price only.
 |---|---|---|
 | `app/brand/[brandSlug]/sub-brand/[subBrandSlug]/model/[modelSlug]/model-page-client.tsx`: `SHOW_DISTRIBUTOR_PRICING` | `true` | `false` |
 | `app/brand/[brandSlug]/sub-brand/[subBrandSlug]/model/[modelSlug]/page.tsx`: `interiorDistributorPricing` passed to the client | passed | **not passed** (so it never reaches the dealer's browser) |
-| `components/model-card.tsx`: "Dist" / "Interior Dist" badges | enabled | commented out |
+| `components/model-card.tsx`: "Dist" / "Screen Guard Dist" badges | enabled | commented out |
 
 In this app: `SHOW_DISTRIBUTOR_PRICING = true`; model card: Distributor badge is **enabled** (both prices).
 
@@ -28,8 +28,16 @@ In this app: `SHOW_DISTRIBUTOR_PRICING = true`; model card: Distributor badge is
 > Do not copy `model-page-client.tsx`, `page.tsx` or `model-card.tsx` wholesale from one repo to the other, or you will overwrite the visibility setting.
 > If dealers must never see a distributor price, do not send it to the client at all (as `page.tsx` does for the interior price). Hiding it in the UI only is not enough.
 
-### Interior PPF data (shared)
-Models have `images`, `dealerPricing`, `distributorPricing` (exterior) and `interiorImages`, `interiorDealerPricing`, `interiorDistributorPricing` (interior). Both apps share the same MongoDB and the same admin form, which edits all of them.
+### Tab names and data fields (shared)
+
+The tab names changed, but the database field names did **not**. Note that the `interior*` fields hold **Screen Guard** data.
+
+| Tab shown to users | Data fields |
+|---|---|
+| **Interior Pre-Cut** (first tab) | `images`, `dealerPricing`, `distributorPricing` |
+| **Screen Guard** (second tab) | `interiorImages`, `interiorDealerPricing`, `interiorDistributorPricing` |
+
+Both apps share the same MongoDB and the same admin form, which edits all of them.
 
 ---
 
